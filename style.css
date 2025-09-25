@@ -1,0 +1,185 @@
+:root {
+    --bg: #fff0f5;
+    --text: #4b0082;
+    --card: #f8e1f4;
+    --primary: #ff69b4;
+    --secondary: #d2afff;
+}
+
+body.dark {
+    --bg: #2c1a4b;
+    --text: #f0e6ff;
+    --card: #3b2559;
+    --primary: #ff85c2;
+    --secondary: #b8a2d6;
+}
+
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: all 0.3s ease;
+}
+
+header {
+    background-image: url('img/download.jpg');
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    position: relative;
+}
+
+header h1 {
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    color: rgb(255, 255, 255);
+}
+
+.menu-toggle {
+    font-size: 28px;
+    cursor: pointer;
+    display: none;
+}
+
+#toggleTheme {
+    font-size: 20px;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+}
+
+nav {
+    background: var(--secondary);
+    padding: 10px 20px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: bold;
+}
+
+main {
+    padding: 20px;
+}
+
+.vitrine-section {
+    margin-bottom: 30px;
+}
+
+.vitrine-section h2 {
+    margin-bottom: 15px;
+    color: var(--primary);
+}
+
+.albuns, .roupas, .acessórios, .outrosItens {
+    background: var(--card);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.item-content {
+    flex: 1;
+    position: relative;
+}
+
+.albuns h3, .roupas h3, .acessórios h3, .outrosItens h3 {
+    margin: 0;
+}
+
+.albuns p, .roupas p, .acessórios p, .outrosItens p {
+    margin-bottom: 20px;
+}
+
+.albuns .price, .roupas .price, .acessórios .price, .outrosItens .price {
+    font-weight: bold;
+    color: var(--primary);
+    position: absolute;
+    right: 0;
+    top: 50px;
+}
+
+.item-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    margin-right: 15px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.close-btn {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--text);
+}
+
+.albuns.expanded, .roupas.expanded, .acessórios.expanded, .outrosItens.expanded {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.expanded .item-image {
+    width: 300px;
+    height: 300px;
+    margin-bottom: 15px;
+}
+
+.expanded .close-btn {
+    display: block;
+}
+
+.expanded .item-content {
+    width: 100%;
+}
+
+.expanded h3, .expanded p, .expanded .price {
+    margin: 5px 0;
+}
+
+.expanded .price {
+    position: static;
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+        color: #fff;
+    }
+    nav {
+        display: none;
+    }
+    nav.active {
+        display: block;
+    }
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+}
